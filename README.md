@@ -4,22 +4,30 @@
 
 # LutKit
 
-LutKit reads, samples and writes CUBE color lookup tables in Dart. It exposes the same RGB sampling API for independent channel curves and three-dimensional color grids.
+LutKit reads, samples and writes CUBE color lookup tables in Dart. It is meant for image and video applications that apply looks or calibration tables exported by color grading tools.
+
+One-dimensional curves and three-dimensional grids share the same API. LutKit expands 1D files into a grid, so a renderer only needs trilinear sampling. It is written in pure Dart and runs in Flutter applications, on the server and on the web.
 
 ## Supported features
 
-- UTF-8 CUBE data with titles, comments and per-channel input domains.
-- Expansion of 1D curves into red-fastest RGB grids.
-- Trilinear sampling and immutable Float32 storage.
-- Asynchronous decoding, JSON serialization and export as a 3D CUBE.
+- Adobe CUBE files with titles, comments, per-channel domains and DaVinci Resolve input ranges.
+- 1D curves expanded into RGB grids, kept exactly up to 64 entries.
+- Trilinear sampling over immutable 32-bit float storage, with values outside 0–1 preserved for HDR tables.
+- Background decoding of large files, JSON storage and export as a 3D CUBE file.
 
-## Getting started
+## Installation
+
+Add LutKit to a Dart project:
 
 ```sh
 dart pub add lutkit
 ```
 
-Run this complete example with the Dart VM.
+For a Flutter project, use `flutter pub add lutkit` instead.
+
+## Usage
+
+This complete program decodes a table that reverses the blue channel, samples a color and prints the table as a 3D CUBE file:
 
 ```dart
 import 'dart:convert';
@@ -34,11 +42,16 @@ void main() {
 }
 ```
 
-The [CUBE technical reference](docs/CUBE.md) describes the supported keywords, the data layout, the export format and the limits.
+Sampling takes and returns RGB components in the table's own color space. Converting colors into that space, and handling alpha, is up to your application. For large files, `CubeColorLookupCodec.decodeAsync` parses in a background isolate.
 
-## Example
+## More documentation
 
-Run the [example](example/lutkit_example.dart) from a local checkout.
+- [CUBE technical reference](docs/CUBE.md): supported keywords, data layout, domains, export and storage formats, limits and unsupported data.
+- [API reference](https://pub.dev/documentation/lutkit/latest/)
+
+## Example and development
+
+The [example](example/lutkit_example.dart) contains the program above. Run it from a local checkout:
 
 ```sh
 dart pub get
