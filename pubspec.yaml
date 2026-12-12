@@ -1,0 +1,35 @@
+name: lutkit
+description: Read, write and sample Adobe CUBE color lookup tables in pure Dart with custom RGB domains and trilinear interpolation.
+version: 0.1.0
+homepage: https://github.com/focale-editor/lutkit
+repository: https://github.com/focale-editor/lutkit
+
+topics:
+  - lut
+  - color
+  - image-processing
+  - cube
+  - codec
+
+screenshots:
+  - description: 'LutKit package illustration. RGB sample lattice in a lookup cube.'
+    path: screenshots/overview.png
+
+environment:
+  sdk: '>=3.13.0 <4.0.0'
+
+dependencies:
+  equatable: ^3.0.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  checks: ^0.4.0
+  lints: ^6.1.0
+  test: ^1.32.0
+  release: ^0.2.0
+
+release:
+  changelog:
+    header: '# 📰 LutKit changelog'
+    defaultIgnoredTypes: ['test']
+    defaultIgnoredScopes: ['repo', 'docs', 'version', 'deps', 'tools']
