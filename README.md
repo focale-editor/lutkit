@@ -34,7 +34,7 @@ void main() {
 }
 ```
 
-See the [usage guide](docs/usage.md) for details and limits.
+The [CUBE technical reference](docs/CUBE.md) describes the supported keywords, the data layout, the export format and the limits.
 
 ## Example
 
